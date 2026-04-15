@@ -406,6 +406,20 @@ meson setup build-android-x86_64 \
 meson compile -C build-android-x86_64
 ```
 
+### 构建产物说明
+
+构建完成后产出以下 5 个 `.so` 文件：
+
+| 文件名 | 设备路径 | 说明 |
+|--------|----------|------|
+| `vulkan.intel.so` | `/vendor/lib64/hw/` | Intel ANV Vulkan 1.4 驱动（含 Ray Tracing） |
+| `libgallium_dri.so` | `/vendor/lib64/` | Gallium DRI 模块（iris 驱动，提供 OpenGL ES 1/2/3） |
+| `libEGL_mesa.so` | `/vendor/lib64/egl/` | EGL 实现（Android 平台） |
+| `libGLESv1_CM_mesa.so` | `/vendor/lib64/egl/` | OpenGL ES 1.x 入口 |
+| `libGLESv2_mesa.so` | `/vendor/lib64/egl/` | OpenGL ES 2.0 / 3.0 / 3.1 / 3.2 入口 |
+
+> **注意**：文件名与 Mesa 编译输出不同，需要按 Android 命名规范重命名（如 `libEGL.so` → `libEGL_mesa.so`，`libvulkan_intel.so` → `vulkan.intel.so`）。
+
 ### 第4步：打包
 
 ```bash
