@@ -1,0 +1,8 @@
+prefix=/home/hexin/tmp/mesa/android-sysroot
+libdir=${prefix}/lib
+includedir=${prefix}/include
+Name: log
+Description: Android log
+Version: 36
+Libs: -L${libdir} -llog
+Cflags: -I${includedir}

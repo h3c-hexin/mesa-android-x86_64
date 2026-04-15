@@ -1,0 +1,8 @@
+prefix=/home/hexin/tmp/mesa/android-sysroot
+libdir=${prefix}/lib
+includedir=${prefix}/include
+Name: sync
+Description: Android sync
+Version: 36
+Libs: -L${libdir} -lsync
+Cflags: -I${includedir}

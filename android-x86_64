@@ -1,0 +1,22 @@
+[constants]
+ndk_path = '/home/hexin/Android/Sdk/ndk/android-ndk-r29'
+toolchain = ndk_path / 'toolchains/llvm/prebuilt/linux-x86_64'
+sysroot = '/home/hexin/tmp/mesa/android-sysroot'
+
+[binaries]
+ar = toolchain / 'bin/llvm-ar'
+c = [toolchain / 'bin/x86_64-linux-android35-clang']
+cpp = [toolchain / 'bin/x86_64-linux-android35-clang++', '-fno-exceptions', '-fno-unwind-tables', '-fno-asynchronous-unwind-tables', '-L/home/hexin/tmp/mesa/android-sysroot/lib']
+c_ld = 'lld'
+cpp_ld = 'lld'
+strip = toolchain / 'bin/llvm-strip'
+pkg-config = '/usr/bin/pkg-config'
+
+[built-in options]
+pkg_config_path = '/home/hexin/tmp/mesa/android-sysroot/pkgconfig'
+
+[host_machine]
+system = 'android'
+cpu_family = 'x86_64'
+cpu = 'x86_64'
+endian = 'little'

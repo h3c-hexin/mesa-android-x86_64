@@ -1,0 +1,8 @@
+prefix=/home/hexin/tmp/mesa/android-sysroot
+libdir=${prefix}/lib
+includedir=${prefix}/include
+Name: hardware
+Description: Android hardware
+Version: 36
+Libs: -L${libdir} -lhardware
+Cflags: -I${includedir}

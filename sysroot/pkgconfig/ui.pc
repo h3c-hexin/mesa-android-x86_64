@@ -1,0 +1,8 @@
+prefix=/home/hexin/tmp/mesa/android-sysroot
+libdir=${prefix}/lib
+includedir=${prefix}/include
+Name: ui
+Description: Android UI library
+Version: 36
+Libs: -L${libdir} -lui -lgralloctypes -lhidlbase -lbinder_ndk -lvndksupport -lutils -lbase -lc++
+Cflags: -I${includedir}

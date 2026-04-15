@@ -1,0 +1,8 @@
+prefix=/home/hexin/tmp/mesa/android-sysroot
+libdir=${prefix}/lib
+includedir=${prefix}/include
+Name: android.hardware.graphics.mapper
+Description: Android Graphics Mapper HAL
+Version: 4.0
+Libs: -L${libdir} -landroid.hardware.graphics.mapper@4.0 -lhidlbase
+Cflags: -I${includedir}
