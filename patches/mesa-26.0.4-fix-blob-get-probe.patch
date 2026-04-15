@@ -1,0 +1,51 @@
+--- /tmp/orig_disk_cache.c	2026-04-15 16:20:01.180745730 +0800
++++ mesa-26.0.4/src/util/disk_cache.c	2026-04-15 16:16:38.661125147 +0800
+@@ -517,24 +517,36 @@
+ {
+    MESA_TRACE_FUNC();
+ 
+-   /* This is what Android EGL defines as the maxValueSize in egl_cache_t
+-    * class implementation.
++   /* Per the EGL_ANDROID_blob_cache spec, blob_get_cb returns the actual
++    * size of the value even when the provided buffer is too small (the data
++    * is not written in that case). We use this to first probe for the size,
++    * then allocate the right buffer and fetch the data.
+     */
+-   const signed long max_blob_size = 64 * 1024;
+-   struct blob_cache_entry *entry = malloc(max_blob_size);
+-   if (!entry)
+-      return NULL;
+-
+    signed long entry_size;
+-   // The curly brackets are here to only trace the blob_get_cb call
++
++   /* Step 1: Probe for the actual blob size by passing a zero-length buffer. */
+    {
+-      MESA_TRACE_SCOPE("blob_get");
+-      entry_size = cache->blob_get_cb(key, CACHE_KEY_SIZE, entry, max_blob_size);
++      MESA_TRACE_SCOPE("blob_probe");
++      entry_size = cache->blob_get_cb(key, CACHE_KEY_SIZE, NULL, 0);
+    }
+ 
+-   if (!entry_size) {
+-      free(entry);
++   if (!entry_size)
+       return NULL;
++
++   /* Step 2: Allocate a buffer of the correct size and fetch the blob. */
++   struct blob_cache_entry *entry = malloc(entry_size);
++   if (!entry)
++      return NULL;
++
++   {
++      MESA_TRACE_SCOPE("blob_get");
++      signed long actual_size =
++         cache->blob_get_cb(key, CACHE_KEY_SIZE, entry, entry_size);
++      if (actual_size != entry_size) {
++         /* Size changed between probe and get, or get failed. */
++         free(entry);
++         return NULL;
++      }
+    }
+ 
+    void *data = malloc(entry->uncompressed_size);
